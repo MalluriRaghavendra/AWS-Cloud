@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alekhya Chitti Pickles - Order Now</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d35400;
+            --accent: #e74c3c;
+            --bg-dark: #0f1419;
+            --bg-light: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-muted: #6c757d;
+            --border: #e1e8ed;
+            --success: #27ae60;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: drift 20s linear infinite;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(30px, 30px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+            max-width: 480px;
+            width: 100%;
+            padding: 50px 40px;
+            position: relative;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f39c12, #e74c3c, #f39c12);
+            background-size: 200% 100%;
+            border-radius: 24px 24px 0 0;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(243, 156, 18, 0.4);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .tagline {
+            color: #d35400;
+            font-size: 16px;
+            font-weight: 600;
+            font-style: italic;
+            margin-top: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .required {
+            color: var(--accent);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #f39c12;
+            box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.1);
+        }
+
+        input.error {
+            border-color: var(--accent);
+        }
+
+        .error-message {
+            color: var(--accent);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .checkbox-label a {
+            color: #d35400;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .checkbox-label a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            box-shadow: 0 8px 24px rgba(243, 156, 18, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(243, 156, 18, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 16px;
+            color: var(--text-muted);
+            font-size: 14px;
+            position: relative;
+        }
+
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .social-btn:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .footer-text a {
+            color: #d35400;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        .success-icon {
+            color: var(--success);
+            font-size: 12px;
+            margin-left: 8px;
+            display: none;
+        }
+
+        .success-icon.show {
+            display: inline;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🌶️</div>
+            <h1>Alekhya Chitti Pickles</h1>
+            <p class="subtitle">Order authentic homemade pickles</p>
+            <p class="tagline">"Taste of Tradition, Crafted with Love"</p>
+        </div>
+
+        <form id="registrationForm" novalidate>
+            <div class="form-group">
+                <label for="fullName">Full Name <span class="required">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                <div class="error-message" id="fullNameError">Please enter your full name</div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                <div class="error-message" id="phoneError">Please enter your phone number</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="your.email@example.com">
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+                <label for="pickleType">Select Pickle Type <span class="required">*</span></label>
+                <select id="pickleType" name="pickleType" required>
+                    <option value="">Choose your pickle</option>
+                    <option value="mango">Mango Pickle (Avakaya)</option>
+                    <option value="lemon">Lemon Pickle (Nimmakaya)</option>
+                    <option value="gongura">Gongura Pickle</option>
+                    <option value="tomato">Tomato Pickle</option>
+                    <option value="chilli">Red Chilli Pickle</option>
+                    <option value="mixed">Mixed Vegetable Pickle</option>
+                    <option value="garlic">Garlic Pickle (Vellulli)</option>
+                    <option value="amla">Amla Pickle (Usiri)</option>
+                </select>
+                <div class="error-message" id="pickleTypeError">Please select a pickle type</div>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity <span class="required">*</span></label>
+                <select id="quantity" name="quantity" required>
+                    <option value="">Select quantity</option>
+                    <option value="250g">250g - ₹150</option>
+                    <option value="500g">500g - ₹280</option>
+                    <option value="1kg">1kg - ₹520</option>
+                    <option value="2kg">2kg - ₹1000</option>
+                </select>
+                <div class="error-message" id="quantityError">Please select quantity</div>
+            </div>
+
+            <div class="form-group">
+                <label for="spiceLevel">Spice Level <span class="required">*</span></label>
+                <select id="spiceLevel" name="spiceLevel" required>
+                    <option value="">Choose spice level</option>
+                    <option value="mild">Mild</option>
+                    <option value="medium">Medium</option>
+                    <option value="hot">Hot</option>
+                    <option value="extra-hot">Extra Hot</option>
+                </select>
+                <div class="error-message" id="spiceLevelError">Please select spice level</div>
+            </div>
+
+            <div class="form-group">
+                <label for="numberOfJars">Number of Jars <span class="required">*</span></label>
+                <input type="number" id="numberOfJars" name="numberOfJars" min="1" max="20" value="1" required>
+                <div class="error-message" id="numberOfJarsError">Please enter number of jars (1-20)</div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Delivery Address <span class="required">*</span></label>
+                <input type="text" id="address" name="address" placeholder="House No., Street Name" required>
+                <div class="error-message" id="addressError">Please enter your address</div>
+            </div>
+
+            <div class="form-group">
+                <label for="city">City <span class="required">*</span></label>
+                <input type="text" id="city" name="city" placeholder="City" required>
+                <div class="error-message" id="cityError">Please enter your city</div>
+            </div>
+
+            <div class="form-group">
+                <label for="state">State <span class="required">*</span></label>
+                <select id="state" name="state" required>
+                    <option value="">Select state</option>
+                    <option value="AP">Andhra Pradesh</option>
+                    <option value="TG">Telangana</option>
+                    <option value="KA">Karnataka</option>
+                    <option value="TN">Tamil Nadu</option>
+                    <option value="MH">Maharashtra</option>
+                    <option value="KL">Kerala</option>
+                    <option value="other">Other</option>
+                </select>
+                <div class="error-message" id="stateError">Please select your state</div>
+            </div>
+
+            <div class="form-group">
+                <label for="pincode">Pincode <span class="required">*</span></label>
+                <input type="text" id="pincode" name="pincode" placeholder="Enter 6-digit pincode" maxlength="6"
+                    required>
+                <div class="error-message" id="pincodeError">Please enter a valid 6-digit pincode</div>
+            </div>
+
+            <div class="form-group">
+                <label for="deliveryDate">Preferred Delivery Date</label>
+                <input type="date" id="deliveryDate" name="deliveryDate">
+            </div>
+
+            <div class="form-group">
+                <label for="specialInstructions">Special Instructions</label>
+                <input type="text" id="specialInstructions" name="specialInstructions"
+                    placeholder="Any specific requirements or preferences">
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="gift" name="gift">
+                <label for="gift" class="checkbox-label">
+                    This is a gift (include gift wrapping - ₹50)
+                </label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms" class="checkbox-label">
+                    I agree to the <a href="#" target="_blank">Terms & Conditions</a> and <a href="#"
+                        target="_blank">Delivery Policy</a>
+                </label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="newsletter" name="newsletter">
+                <label for="newsletter" class="checkbox-label">
+                    Send me updates about new pickle varieties and special offers
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn">Place Order</button>
+        </form>
+
+        <p class="footer-text">
+            Questions about your order? <a href="#">Contact Us</a>
+        </p>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const deliveryDate = document.getElementById('deliveryDate');
+        const numberOfJars = document.getElementById('numberOfJars');
+
+        // Set minimum delivery date to 3 days from today
+        const today = new Date();
+        today.setDate(today.getDate() + 3);
+        deliveryDate.setAttribute('min', today.toISOString().split('T')[0]);
+
+        // Email validation
+        function validateEmail(email) {
+            if (!email) return true; // Email is optional
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Phone validation
+        function validatePhone(phone) {
+            return phone.trim().length >= 10;
+        }
+
+        // Pincode validation
+        function validatePincode(pincode) {
+            return /^\d{6}$/.test(pincode.trim());
+        }
+
+        // Number of jars validation
+        function validateJars(jars) {
+            const num = parseInt(jars);
+            return num >= 1 && num <= 20;
+        }
+
+        // Calculate total price
+        function calculateTotal() {
+            const quantity = document.getElementById('quantity').value;
+            const jars = parseInt(document.getElementById('numberOfJars').value) || 0;
+            const gift = document.getElementById('gift').checked;
+
+            let basePrice = 0;
+            if (quantity === '250g') basePrice = 150;
+            else if (quantity === '500g') basePrice = 280;
+            else if (quantity === '1kg') basePrice = 520;
+            else if (quantity === '2kg') basePrice = 1000;
+
+            let total = basePrice * jars;
+            if (gift) total += 50;
+
+            return total;
+        }
+
+        // Form validation
+        function validateField(field) {
+            const value = field.value.trim();
+            const errorElement = document.getElementById(field.id + 'Error');
+            let isValid = true;
+
+            if (field.id === 'fullName') {
+                isValid = value.length >= 2;
+            } else if (field.id === 'email') {
+                isValid = validateEmail(value);
+            } else if (field.id === 'phone') {
+                isValid = validatePhone(value);
+            } else if (field.id === 'pincode') {
+                isValid = validatePincode(value);
+                if (!isValid && errorElement) {
+                    errorElement.textContent = 'Please enter a valid 6-digit pincode';
+                }
+            } else if (field.id === 'numberOfJars') {
+                isValid = validateJars(value);
+                if (!isValid && errorElement) {
+                    errorElement.textContent = 'Please enter number of jars (1-20)';
+                }
+            } else if (field.id === 'address') {
+                isValid = value.length >= 5;
+            } else if (field.id === 'city') {
+                isValid = value.length >= 2;
+            } else if (field.tagName === 'SELECT') {
+                isValid = value !== '';
+            } else if (field.required) {
+                isValid = value !== '';
+            }
+
+            if (!isValid) {
+                field.classList.add('error');
+                if (errorElement) errorElement.classList.add('show');
+            } else {
+                field.classList.remove('error');
+                if (errorElement) errorElement.classList.remove('show');
+            }
+
+            return isValid;
+        }
+
+        // Add blur event listeners
+        ['fullName', 'phone', 'email', 'pickleType', 'quantity', 'spiceLevel', 'numberOfJars', 'address', 'city', 'state', 'pincode'].forEach(id => {
+            const field = document.getElementById(id);
+            if (field) {
+                field.addEventListener('blur', () => validateField(field));
+                field.addEventListener('input', () => {
+                    if (field.classList.contains('error')) {
+                        validateField(field);
+                    }
+                });
+            }
+        });
+
+        // Form submission
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const fields = ['fullName', 'phone', 'pickleType', 'quantity', 'spiceLevel', 'numberOfJars', 'address', 'city', 'state', 'pincode'];
+            let isFormValid = true;
+
+            fields.forEach(id => {
+                const field = document.getElementById(id);
+                if (field && !validateField(field)) {
+                    isFormValid = false;
+                }
+            });
+
+            const terms = document.getElementById('terms');
+            if (!terms.checked) {
+                alert('Please accept the Terms & Conditions and Delivery Policy');
+                isFormValid = false;
+            }
+
+            if (isFormValid) {
+                const pickleType = document.getElementById('pickleType');
+                const pickleName = pickleType.options[pickleType.selectedIndex].text;
+                const quantity = document.getElementById('quantity');
+                const quantityText = quantity.options[quantity.selectedIndex].text;
+                const jars = document.getElementById('numberOfJars').value;
+                const total = calculateTotal();
+
+                // Show success message with order details
+                alert(`Order Placed Successfully! 🌶️\n\nOrder Summary:\nPickle: ${pickleName}\nQuantity: ${quantityText}\nJars: ${jars}\nTotal Amount: ₹${total}\n\nThank you for ordering from Alekhya Chitti Pickles!\nWe will contact you shortly to confirm your order.`);
+                form.reset();
+            }
+        });
+    </script>
+</body>
+
+</html>
